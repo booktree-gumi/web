@@ -30,11 +30,11 @@ window.POSTS = [
     sum: '2023 · 2024 · 2025 · 2026, 4년 연속 책나무 우수지점으로 선정되었습니다',
     img: 'img/award-4years.jpg', thumb: 'img/awards-plaques.jpg',
     body: `<p>책나무 산동독서논술학원이 2026년 책나무 우수지점으로 선정되었습니다. 2023년부터 4년 연속입니다.</p>
-<img src="img/awards-plaques.jpg" alt="책나무 우수지점 명패 2023·2024·2026 우수지점, 2025 장려상, GOLD TREE, PLATINUM TREE">
+<img src="img/awards-plaques.jpg" alt="책나무 우수지점 명패 2023·2024·2025·2026">
 <img src="img/award-2026-list.jpg" alt="2026 책나무 우수지점 발표 — 구미 확장단지점">
 <dl class="kv"><dt>2023</dt><dd>우수지점</dd>
 <dt>2024</dt><dd>우수지점</dd>
-<dt>2025</dt><dd>우수지점 · 장려상</dd>
+<dt>2025</dt><dd>우수지점</dd>
 <dt>2026</dt><dd>우수지점</dd></dl>
 <p>매일 책을 끝까지 읽고 생각을 글로 써 온 아이들, 믿고 맡겨 주신 학부모님 덕분입니다. 감사합니다.</p>
 <p>상장은 받는 대로 사진으로 다시 올려 드리겠습니다.</p>`
@@ -120,9 +120,9 @@ window.POSTS = [
   {
     cat: '수상', date: '',
     title: '4년 연속 책나무 우수지점',
-    sum: '2023 · 2024 우수지점 · GOLD TREE · PLATINUM TREE',
+    sum: '2023 · 2024 · 2025 · 2026 우수지점',
     img: 'img/awards-plaques.jpg', thumb: 'img/awards-plaques.jpg',
-    body: `<p style="margin-top:12px">2023년·2024년 우수지점에 이어 GOLD TREE, PLATINUM TREE 우수지점까지 4년 연속 책나무 우수지점으로 뽑혔습니다. 2025년에는 장려상도 받았어요.</p>
+    body: `<p style="margin-top:12px">2023년부터 2026년까지 4년 연속 책나무 우수지점으로 뽑혔습니다.</p>
 <img src="img/awards-cert.jpg" alt="우수지점장·우수지도자상 상장" style="border-radius:14px">`
   },
   {
