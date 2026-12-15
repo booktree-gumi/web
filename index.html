@@ -1063,7 +1063,7 @@ function openMem(e){
   try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^room_[0-9a-f]{20}$/.test(k) && localStorage.getItem(k)) keys.push(k.slice(5)); } } catch (x) {}
   var ic = '<span class="i"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>';
   if (keys.length) {
-    box.innerHTML = keys.map(function(k, n){ return '<a href="https://booktree-gumi.github.io/room/?k=' + k + '" target="_blank" rel="noopener">' + ic + '<span><b>우리 아이 방' + (keys.length > 1 ? ' ' + (n + 1) : '') + '</b><small>신청 · 수업 한 장면 · 피드백 · 칭찬 도장</small></span></a>'; }).join('');
+    box.innerHTML = keys.map(function(k, n){ return '<a href="/room/?k=' + k + '" target="_blank" rel="noopener">' + ic + '<span><b>우리 아이 방' + (keys.length > 1 ? ' ' + (n + 1) : '') + '</b><small>신청 · 수업 한 장면 · 피드백 · 칭찬 도장</small></span></a>'; }).join('');
     note.style.display = 'none';
   } else {
     box.innerHTML = '<a href="#" onclick="document.getElementById(\'roomNote\').style.display=\'block\';return false">' + ic + '<span><b>우리 아이 방</b><small>신청 · 수업 한 장면 · 피드백 · 칭찬 도장</small></span></a>';
