@@ -590,7 +590,12 @@ dialog#post .go{display:flex;justify-content:center;margin-top:18px}
 .mid{align-items:start}
 /* 우리 아이 방(2026-12-15) */
 </style>
-</head>
+<style id="sfx-css">
+.hero-art .fr > g{cursor:pointer}
+.hero-art .fr > g.ding{animation:dingA .55s cubic-bezier(.3,1.6,.5,1) both !important}
+@keyframes dingA{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
+.hero-art .tap{margin:4px 0 0;text-align:center;font-size:13px;color:#8A978F;letter-spacing:-.01em}
+</style></head>
 <body>
 
 <header>
@@ -708,7 +713,7 @@ dialog#post .go{display:flex;justify-content:center;margin-top:18px}
         <path class="lf l2" d="M452 176 q16 -14 28 2 q-16 14 -28 -2z" fill="#5E8F6F"/>
         <path class="lf l3" d="M470 340 q12 -16 26 -4 q-12 16 -26 4z" fill="#A3C6AC"/>
       </svg>
-      <p class="sig" aria-label="독서로 미래의 인재를 코칭합니다."><span style="--i:0">독</span><span style="--i:1">서</span><span style="--i:2">로</span> <em><span style="--i:4">미</span><span style="--i:5">래</span><span style="--i:6">의</span> <span style="--i:8">인</span><span style="--i:9">재</span></em><span style="--i:10">를</span> <span style="--i:12">코</span><span style="--i:13">칭</span><span style="--i:14">합</span><span style="--i:15">니</span><span style="--i:16">다</span><span style="--i:17">.</span></p>
+      <p class="sig" aria-label="독서로 미래의 인재를 코칭합니다."><span style="--i:0">독</span><span style="--i:1">서</span><span style="--i:2">로</span> <em><span style="--i:4">미</span><span style="--i:5">래</span><span style="--i:6">의</span> <span style="--i:8">인</span><span style="--i:9">재</span></em><span style="--i:10">를</span> <span style="--i:12">코</span><span style="--i:13">칭</span><span style="--i:14">합</span><span style="--i:15">니</span><span style="--i:16">다</span><span style="--i:17">.</span></p><p class="tap">열매를 눌러 보세요</p>
     </div>
   </div>
 </div>
@@ -1141,5 +1146,26 @@ b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){v.curren
 b.classList.toggle('on',on);b.querySelector('.ic').textContent=on?'🔊':'🔇';b.querySelector('.tx').textContent=on?'소리 끄기':'소리 켜기';b.setAttribute('aria-label',on?'소리 끄기':'소리 켜기')});})();
 (function(){var v=document.querySelector('video[data-src]');if(!v)return;function go(){if(v.src)return;v.src=v.dataset.src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){go();io.disconnect()}},{rootMargin:'400px'});io.observe(v)}else go()})();
 </script>
-</body>
+<script id="sfx-js">
+/* 누를 때만 나는 작은 효과음 (소리 파일 없이 직접 만듦) */
+(function(){
+  var ac=null;
+  function A(){ if(!ac){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ac=new C(); } if(ac.state==='suspended') ac.resume(); return ac; }
+  function tone(f,dur,vol,type,to){ var a=A(); if(!a) return; var t=a.currentTime, o=a.createOscillator(), g=a.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+.12);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05); }
+  function chime(f,d){ setTimeout(function(){ tone(f,.9,.10); tone(f*2.01,.6,.035); },d||0); }
+  var NOTES=[1047,1175,1319,1568,1760,2093];
+  var fr=[].slice.call(document.querySelectorAll('.hero-art .fr > g'));
+  function bounce(g,d){ setTimeout(function(){ g.classList.remove('ding'); void g.getBoundingClientRect(); g.classList.add('ding'); },d||0); }
+  fr.forEach(function(g,i){ g.addEventListener('click',function(e){ e.stopPropagation(); chime(NOTES[i%6]); bounce(g); }); });
+  var tree=document.querySelector('.hero-art svg');
+  if(tree) tree.addEventListener('click',function(){ fr.forEach(function(g,i){ chime(NOTES[i%6],i*140); bounce(g,i*140); }); });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('button, a'); if(!b || b.closest('.hero-art')) return;
+    if(b.closest('.wtabs')) tone(520,.16,.06,'sine',1400); else tone(880,.07,.04,'triangle',620);
+  },true);
+})();
+</script></body>
 </html>
