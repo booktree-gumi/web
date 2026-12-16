@@ -411,6 +411,8 @@
   .trip-tag { font-size:12.5px; font-weight:800; padding:3px 9px; border-radius:8px; background:#FFF1D6; color:#8A5A0B; }
   .trip-tag.term { background: var(--primary-light); color: var(--primary); }
   .cell-bus-tag small { font-size:11px; font-weight:700; }
+  .help-grid.one{grid-template-columns:1fr;}
+  .help-grid.one .help-item{border-left-color:#1F4D3A;}
 </style>
 </head>
 <body>
@@ -423,27 +425,15 @@
     </div>
   </header>
 
-  <section class="card help-card" aria-label="차량 도우미 선생님 연락처">
-    <p class="help-note">차량 미탑승 또는 시간 변경이 있을 경우, <strong>해당 차량 도우미 선생님께 바로 연락</strong> 부탁드립니다. 빠른 확인과 원활한 차량 운행에 도움이 됩니다. 또한 차량 탑승 장소에는 차량 도착 시간에 맞추어 미리 대기할 수 있도록 지도 부탁드립니다.</p>
-    <div class="help-grid">
-      <a class="help-item black" href="tel:01022678645">
-        <span class="help-bus">🖤 블랙 차량</span>
-        <span class="help-role">도우미 선생님</span>
-        <span class="help-tel">010-2267-8645</span>
-      </a>
-      <a class="help-item purple" href="tel:01052992348">
-        <span class="help-bus">💜 퍼플 차량</span>
-        <span class="help-role">도우미 선생님</span>
-        <span class="help-tel">010-5299-2348</span>
-      </a>
-      <a class="help-item green" href="tel:01025123482">
-        <span class="help-bus">💚 그린 차량</span>
-        <span class="help-role">도우미 선생님</span>
-        <span class="help-tel">010-2512-3482</span>
+  <section class="card help-card" aria-label="차량 연락처">
+    <p class="help-note">차량 미탑승 또는 시간 변경이 있을 경우, <strong>학원으로 미리 연락</strong> 부탁드립니다. 차량 탑승 장소에는 차량 도착 시간에 맞추어 미리 대기할 수 있도록 지도 부탁드립니다.</p>
+    <div class="help-grid one">
+      <a class="help-item" href="tel:0544764005">
+        <span class="help-bus">책나무 산동독서논술학원</span>
+        <span class="help-tel">054-476-4005</span>
       </a>
     </div>
   </section>
-
   <section class="card filters" aria-label="차량 시간표 검색 조건">
     <input type="search" id="busSearch" class="search-input" placeholder="정류장 또는 시간 검색 (예: 우미3차, 해마루, 3:30)" aria-label="정류장 또는 시간 검색" autocomplete="off">
     <div class="row-line">
