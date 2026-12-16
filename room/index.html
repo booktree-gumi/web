@@ -274,6 +274,7 @@ function render(){
   // 신청
   h += '<div class="card"><div class="h">신청하기</div><div class="req">' +
     [['보강 신청', '보강'], ['결석 알리기', '결석'], ['시간 변경', '시간변경'], ['차량 변경', '차량']].map(function(t){ return '<a href="' + D.apply + '?pk=' + TOKEN + '&pp=' + PW + '&nm=' + encodeURIComponent(k.name) + '&tab=' + encodeURIComponent(t[1]) + '" target="_top">' + t[0] + '</a>'; }).join('') +
+    '<a href="/cha/" target="_blank" rel="noopener" style="grid-column:1/-1;background:#fff;border:1.5px solid var(--g2)">🚌 차량 시간표 보기</a>' +
     '<a href="#" id="askBtn" style="grid-column:1/-1;background:#fff;border:1.5px solid var(--g2)">학원에 요청하기</a></div>' +
     (OPEN.ask ? '<div style="margin-top:10px"><textarea id="askTx" rows="3" maxlength="500" placeholder="예) 다음 주 책 한 권 더 보내 주세요 / 상담 전화 부탁드려요" style="width:100%;font:inherit;font-size:15px;border:1.5px solid var(--g2);border-radius:12px;padding:10px"></textarea>' +
       '<button id="askGo" style="width:100%;margin-top:6px;font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;background:var(--g);color:#fff;padding:11px;cursor:pointer">원장님께 보내기</button><div class="err" id="askEr"></div></div>' : '') +
